@@ -33,6 +33,11 @@ export VISUAL='nvim'
 export MANPAGER='nvim +Man!'
 export DNHOME="$HOME/repo/doc/daily_notes"
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+# Stop venv activate scripts from touching PS1 (starship shows the venv itself). Starship also sets
+# this, but only at init (end of this file). _auto_venv runs earlier at shell start, so without this
+# a shell opened inside a project saves the default zsh prompt as _OLD_VIRTUAL_PS1, and `deactivate`
+# (e.g. on `cd` out of the project) restores it, replacing the starship prompt.
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 # ------------- Cached tool initialization
 # Instead of running `eval "$(tool init zsh)"` on every shell start (which
