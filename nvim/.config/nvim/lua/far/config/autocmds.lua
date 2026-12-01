@@ -54,38 +54,20 @@ autocmd("TextYankPost", {
     end,
 })
 
--- restore cursor pos on file open
+-- restore cursor pos on file open (not for commit messages / rebase todos,
+-- they should always start at the top)
 autocmd("BufReadPost", {
     group = augroup,
     pattern = "*",
-    callback = function()
+    callback = function(args)
+        -- match by file name: 'filetype' may not be set yet at this point
+        local name = vim.fs.basename(vim.api.nvim_buf_get_name(args.buf))
+        if name == "COMMIT_EDITMSG" or name == "git-rebase-todo" then
+            return
+        end
         local line = vim.fn.line("'\"")
         if line > 1 and line <= vim.fn.line("$") then
             vim.cmd("normal! g'\"")
         end
     end,
 })
-
--- Copy/Paste --
--- Remove the paste function of 'OSC 52' and rely on wezterm/gohstty's
--- paste from clipboard instead.
-vim.o.clipboard = "unnamedplus"
-
-local function paste()
-    return {
-        vim.fn.split(vim.fn.getreg(""), "\n"),
-        vim.fn.getregtype(""),
-    }
-end
-
-vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-        ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-        ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-        ["+"] = paste,
-        ["*"] = paste,
-    },
-}

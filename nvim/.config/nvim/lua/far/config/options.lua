@@ -16,3 +16,29 @@ opt.ignorecase = true -- if search term has at least one capital letter
 opt.smartcase = true --          then case-insensitiv else case-sensitive
 opt.number = false -- line numbers off by default (toggle with <leader>nn)
 opt.termguicolors = true -- enable 24-bit RGB colors (required by colorizer, bufferline, etc.)
+opt.updatetime = 250 -- faster CursorHold (gitsigns blame, LSP highlights); default 4000ms
+
+-- Copy/Paste --
+-- Copy via 'OSC 52' (works over SSH), but paste from the unnamed register
+-- and rely on wezterm/ghostty's own paste-from-clipboard instead: OSC 52
+-- paste requests are slow or blocked by most terminals.
+opt.clipboard = "unnamedplus"
+
+local function paste()
+    return {
+        vim.fn.split(vim.fn.getreg(""), "\n"),
+        vim.fn.getregtype(""),
+    }
+end
+
+vim.g.clipboard = {
+    name = "OSC 52",
+    copy = {
+        ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+        ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+    },
+    paste = {
+        ["+"] = paste,
+        ["*"] = paste,
+    },
+}

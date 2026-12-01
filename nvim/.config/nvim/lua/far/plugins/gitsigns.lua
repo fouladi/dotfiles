@@ -1,7 +1,8 @@
+-- gitsigns.nvim: Git integration for buffers - added/changed/removed line
+-- signs, inline blame and hunk preview. Signs are hidden by default.
 return {
-    -- Integration for Git
     "lewis6991/gitsigns.nvim",
-    event = "BufReadPre",
+    event = { "BufReadPre", "BufNewFile" },
     opts = { signcolumn = false },
     keys = {
         { "<leader>gg", "<cmd>Gitsigns toggle_signs<CR>", desc = "Toggle git signs" },

@@ -2,25 +2,22 @@
 -- NOTE: Review TODO: points for your current system and set them properly.
 --
 local home = vim.env.HOME -- Get the home directory
+local mason = vim.fn.stdpath("data") .. "/mason" -- Mason install root (~/.local/share/nvim/mason)
 
 local jdtls = require("jdtls")
 local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":p:h:t")
 local workspace_dir = home .. "/jdtls-workspace/" .. project_name
 
--- TODO: add your system: win|mac|linux
-local system_os = "linux"
+-- jdtls ships one config dir per system: config_win|config_mac|config_linux
+local system_os = vim.fn.has("win32") == 1 and "win" or vim.fn.has("mac") == 1 and "mac" or "linux"
 
 -- Needed for debugging
 -- (glob with list=true returns {} instead of {""} when java-debug-adapter /
 -- java-test are not installed via Mason, so no empty bundle paths are passed)
-local bundles = vim.fn.glob(
-    home .. "/.local/share/nvim/mason/share/java-debug-adapter/com.microsoft.java.debug.plugin.jar",
-    true,
-    true
-)
+local bundles = vim.fn.glob(mason .. "/share/java-debug-adapter/com.microsoft.java.debug.plugin.jar", true, true)
 
 -- Needed for running/debugging unit tests
-vim.list_extend(bundles, vim.fn.glob(home .. "/.local/share/nvim/mason/share/java-test/*.jar", true, true))
+vim.list_extend(bundles, vim.fn.glob(mason .. "/share/java-test/*.jar", true, true))
 
 -- See `:help vim.lsp.start_client` for an overview of the supported `config` options.
 local config = {
@@ -31,9 +28,9 @@ local config = {
         "-Declipse.application=org.eclipse.jdt.ls.core.id1",
         "-Dosgi.bundles.defaultStartLevel=4",
         "-Declipse.product=org.eclipse.jdt.ls.core.product",
-        "-Dlog.protocol=true",
-        "-Dlog.level=ALL",
-        "-javaagent:" .. home .. "/.local/share/nvim/mason/share/jdtls/lombok.jar",
+        -- NOTE: for debugging the server add "-Dlog.protocol=true" and
+        -- "-Dlog.level=ALL" (very verbose, slows jdtls down noticeably)
+        "-javaagent:" .. mason .. "/share/jdtls/lombok.jar",
         "-Xmx4g",
         "--add-modules=ALL-SYSTEM",
         "--add-opens",
@@ -43,9 +40,9 @@ local config = {
 
         -- Eclipse jdtls location
         "-jar",
-        home .. "/.local/share/nvim/mason/share/jdtls/plugins/org.eclipse.equinox.launcher.jar",
+        mason .. "/share/jdtls/plugins/org.eclipse.equinox.launcher.jar",
         "-configuration",
-        home .. "/.local/share/nvim/mason/packages/jdtls/config_" .. system_os,
+        mason .. "/packages/jdtls/config_" .. system_os,
         "-data",
         workspace_dir,
     },

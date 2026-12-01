@@ -1,6 +1,9 @@
+-- yazi.nvim: opens the `yazi` terminal file manager in a floating window
+-- (requires the yazi binary). Also replaces netrw for directory buffers.
 return {
     {
         "mikavilpas/yazi.nvim",
+        -- VeryLazy (not just keys) so that `nvim <dir>` opens yazi
         event = "VeryLazy",
         keys = {
             { "<leader>y", "<cmd>Yazi<cr>", desc = "Yazi - current dir" },

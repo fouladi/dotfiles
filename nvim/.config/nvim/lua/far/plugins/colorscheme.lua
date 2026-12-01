@@ -1,3 +1,5 @@
+-- gruvbox-material: the colorscheme, plus personal highlight overrides
+-- that are re-applied every time the colorscheme is loaded.
 return {
     {
         "sainnhe/gruvbox-material",

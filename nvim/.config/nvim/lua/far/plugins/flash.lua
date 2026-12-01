@@ -1,5 +1,6 @@
+-- flash.nvim: jump anywhere on screen with search labels, enhanced
+-- character motions (f/t/F/T) and Treesitter-based selections.
 return {
-    -- It lets you navigate your code with search labels, enhanced character motions, and Treesitter integration.
     "folke/flash.nvim",
     event = "VeryLazy",
     ---@diagnostic disable-next-line: undefined-doc-name

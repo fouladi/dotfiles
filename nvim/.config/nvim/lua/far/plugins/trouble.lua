@@ -1,4 +1,5 @@
--- Pretty lists to help you solve all code diagnostics
+-- trouble.nvim: pretty lists for diagnostics, LSP references, symbols,
+-- quickfix and location list, to help you solve all code problems
 return {
     "folke/trouble.nvim",
     cmd = { "Trouble" },

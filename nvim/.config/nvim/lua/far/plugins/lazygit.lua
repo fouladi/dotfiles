@@ -1,3 +1,5 @@
+-- lazygit.nvim: opens the `lazygit` terminal UI in a floating window
+-- (requires the lazygit binary)
 return {
     "kdheepak/lazygit.nvim",
     cmd = {

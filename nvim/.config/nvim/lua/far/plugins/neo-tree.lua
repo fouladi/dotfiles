@@ -1,3 +1,4 @@
+-- neo-tree.nvim: file explorer sidebar (and a floating buffer list)
 return {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",

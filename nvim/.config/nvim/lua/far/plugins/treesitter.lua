@@ -1,3 +1,6 @@
+-- nvim-treesitter: installs Treesitter parsers, which give accurate syntax
+-- highlighting, indentation and code structure (used by aerial, flash, ufo, ...).
+--
 -- nvim-treesitter `main` branch: it only installs parsers/queries. Highlighting
 -- and indentation are NOT enabled via setup() options anymore; they have to be
 -- started per buffer (see the FileType autocmd below).

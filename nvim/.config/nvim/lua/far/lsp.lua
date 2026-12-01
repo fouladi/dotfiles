@@ -64,8 +64,14 @@ vim.diagnostic.config({
     },
 })
 
--- Toggle virtual_lines on/off (default: off)
-vim.keymap.set("n", "<leader>vl", function()
-    local current = vim.diagnostic.config().virtual_lines
-    vim.diagnostic.config({ virtual_lines = not current })
-end, { desc = "Toggle diagnostic virtual lines" })
+-- Switch between virtual_lines and (current-line) virtual_text, never both
+-- (default: virtual_text). Showing both at once duplicates every message.
+local function toggle_virtual_lines()
+    local lines_on = vim.diagnostic.config().virtual_lines
+    vim.diagnostic.config({
+        virtual_lines = not lines_on,
+        virtual_text = lines_on and { current_line = true } or false,
+    })
+end
+keymap.set("n", "<leader>vl", toggle_virtual_lines, { desc = "Toggle diagnostic virtual lines" })
+keymap.set("n", "<leader>bl", toggle_virtual_lines, { desc = "Toggle diagnostic virtual lines" })

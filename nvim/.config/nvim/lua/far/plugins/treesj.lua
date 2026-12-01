@@ -1,4 +1,5 @@
--- splitting/joining blocks of code
+-- treesj: splitting/joining blocks of code (arrays, tables, arguments, ...)
+-- e.g. `{ a = 1, b = 2 }` <-> one entry per line, toggled with <leader>j
 return {
     "Wansmer/treesj",
     keys = {
