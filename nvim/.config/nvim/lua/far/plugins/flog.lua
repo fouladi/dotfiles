@@ -1,7 +1,6 @@
+-- vim-flog: interactive git log/branch graph viewer (built on fugitive)
 return {
-    -- Git branch viewer
     "rbong/vim-flog",
-    lazy = true,
     cmd = { "Flog", "Flogsplit", "Floggit" },
     dependencies = {
         "tpope/vim-fugitive",

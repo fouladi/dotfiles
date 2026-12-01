@@ -1,13 +1,11 @@
+-- which-key.nvim: shows a popup with the available keybindings (and their
+-- `desc`) after pressing a prefix key like <leader>, g, z, ...
 return {
     "folke/which-key.nvim",
     event = "VeryLazy",
     init = function()
         vim.o.timeout = true
-        vim.o.timeoutlen = 300
+        vim.o.timeoutlen = 300 -- ms to wait for the next key before the popup shows
     end,
-    opts = { -- require("which-keys").setup(opts)
-        -- your configuration comes here
-        -- or leave it empty to use the default settings
-        -- refer to the configuration section below
-    },
+    opts = {}, -- default settings, see :help which-key.nvim
 }

@@ -1,3 +1,5 @@
+-- markview.nvim: renders markdown (headings, tables, code blocks, ...)
+-- inside the buffer. Off by default; toggle with <leader>md.
 return {
     "OXY2DEV/markview.nvim",
     ft = "markdown",

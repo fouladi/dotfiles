@@ -1,3 +1,9 @@
+-- Autocompletion
+--   * LuaSnip:           snippet engine (with VS Code-style snippets from friendly-snippets)
+--   * nvim-cmp:          completion popup, fed by the sources below
+--   * cmp_luasnip:       snippets as completion source
+--   * cmp-nvim-lsp:      LSP suggestions as completion source
+--   * cmp-buffer:        words of the current buffer as completion source
 return {
     {
         "L3MON4D3/LuaSnip",

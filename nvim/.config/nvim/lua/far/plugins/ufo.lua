@@ -1,5 +1,6 @@
+-- nvim-ufo: "Ultra Fold" - modern, fast code folding based on Treesitter
+-- (fallback: indentation). Everything is unfolded when a file is opened.
 return {
-    -- Ultra Fold for nvim
     "kevinhwang91/nvim-ufo",
     event = "BufReadPost",
     dependencies = {

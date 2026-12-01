@@ -1,5 +1,6 @@
-local M = { -- color highlighter #Gold #00FF11 #234 Red
-    -- A high-performance color highlighter for Neovim which has no external dependencies!
+-- nvim-colorizer.lua: color highlighter, e.g. #Gold #00FF11 #234 Red
+-- Paints color codes/names with their own color (no external dependencies).
+local M = {
     "NvChad/nvim-colorizer.lua",
     event = { "BufReadPost", "BufNewFile" },
 }

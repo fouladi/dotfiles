@@ -1,6 +1,10 @@
+-- ccrypt-wrapper.nvim: encrypt/decrypt buffers and files with `ccrypt`
+-- (AES/Rijndael, 256-bit). The plugin only defines user commands, so it is
+-- loaded the first time one of them is used.
+--   :Encrypt / :Decrypt          - encrypt/decrypt the buffer content in place
+--   :EncryptFile / :DecryptFile  - encrypt/decrypt the whole file (<file>.cpt)
 return {
     "fouladi/ccrypt-wrapper.nvim",
-    config = function()
-        require("ccrypt-wrapper").setup({})
-    end,
+    cmd = { "Encrypt", "Decrypt", "EncryptFile", "DecryptFile" },
+    opts = {},
 }

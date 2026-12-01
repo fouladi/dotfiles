@@ -1,3 +1,5 @@
+-- conform.nvim: runs external code formatters (prettier, stylua, ruff, ...)
+-- per filetype, on save and on demand with <leader>ft.
 return {
     "stevearc/conform.nvim",
     -- This is so that we lazy load conform.nvim when we open a buffer
@@ -8,7 +10,7 @@ return {
         local conform = require("conform")
         -- get list of all Formatters from:
         --          https://github.com/stevearc/conform.nvim/tree/master/lua/conform/formatters
-        -- Ensure they are also installed, see: vim.lsp.config
+        -- Ensure they are also installed, see: lsp/mason.lua (mason-tool-installer)
         conform.setup({
             formatters_by_ft = {
                 lua = { "stylua" },

@@ -1,3 +1,6 @@
+-- vim-surround: add, delete and change surroundings like quotes,
+-- brackets and HTML tags (repeatable with `.` via vim-repeat).
+--
 -- The three "core" operations of `add/delete/change` can be done
 -- with the keymaps:
 --     * ys{motion}{char}
@@ -16,4 +19,5 @@
 --     'change quot*es'            cs'"            "change quotes"
 return {
     "tpope/vim-surround",
+    event = "VeryLazy",
 }

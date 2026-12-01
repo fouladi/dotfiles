@@ -86,9 +86,6 @@ keymap.set("n", "<leader>se", "<cmd>setlocal spelllang=en_us<CR>", { desc = "Set
 keymap.set("n", "<leader>ht", function()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end, { desc = "Toggle inlay hints" })
--- TagbarToggle
-keymap.set("n", "<F4>", "<cmd>TagbarToggle<CR>", { silent = true, desc = "Toggle Tagbar" })
---
 -- Bubble Lines
 keymap.set("n", "<C-Down>", "<cmd>m .+1<CR>==", { silent = true, desc = "Move line down" })
 keymap.set("n", "<C-Up>", "<cmd>m .-2<CR>==", { silent = true, desc = "Move line up" })
@@ -97,11 +94,4 @@ keymap.set("v", "<C-Down>", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move se
 keymap.set("v", "<C-Up>", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move selection up" })
 -- Navigate to source tree of file whose buffer I was just editing
 keymap.set("n", "<leader>.", "<cmd>tabedit %:p:h<CR>", { silent = true, desc = "Open file directory in tab" })
--- Switch between virtual_lines and (current-line) virtual_text, never both.
-keymap.set("", "<leader>bl", function()
-    local lines_on = vim.diagnostic.config().virtual_lines
-    vim.diagnostic.config({
-        virtual_lines = not lines_on,
-        virtual_text = lines_on and { current_line = true } or false,
-    })
-end, { desc = "Toggle diagnostic lines" })
+-- NOTE: the diagnostic virtual_lines toggle (<leader>bl / <leader>vl) lives in far/lsp.lua
