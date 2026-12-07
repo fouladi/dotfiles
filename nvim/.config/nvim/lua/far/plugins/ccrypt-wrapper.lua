@@ -3,8 +3,10 @@
 -- loaded the first time one of them is used.
 --   :Encrypt / :Decrypt          - encrypt/decrypt the buffer content in place
 --   :EncryptFile / :DecryptFile  - encrypt/decrypt the whole file (<file>.cpt)
+--   :Keychange                   - Changes the password of the encrypted buffer
+--   :KeychangeFile               - Changes the password of the whole encrypted file
 return {
     "fouladi/ccrypt-wrapper.nvim",
-    cmd = { "Encrypt", "Decrypt", "EncryptFile", "DecryptFile" },
+    cmd = { "Encrypt", "Decrypt", "EncryptFile", "DecryptFile", "Keychange", "KeychangeFile" },
     opts = {},
 }
