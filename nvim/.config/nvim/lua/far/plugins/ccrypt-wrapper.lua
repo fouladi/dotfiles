@@ -5,8 +5,9 @@
 --   :EncryptFile / :DecryptFile  - encrypt/decrypt the whole file (<file>.cpt)
 --   :Keychange                   - Changes the password of the encrypted buffer
 --   :KeychangeFile               - Changes the password of the whole encrypted file
+--   :Unixcrypt                   - decrypt buffer content encrypted with the old Unix crypt(1) tool
 return {
     "fouladi/ccrypt-wrapper.nvim",
-    cmd = { "Encrypt", "Decrypt", "EncryptFile", "DecryptFile", "Keychange", "KeychangeFile" },
+    cmd = { "Encrypt", "Decrypt", "EncryptFile", "DecryptFile", "Keychange", "KeychangeFile", "Unixcrypt" },
     opts = {},
 }
