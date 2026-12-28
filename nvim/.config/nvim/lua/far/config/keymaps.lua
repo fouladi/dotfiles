@@ -35,8 +35,15 @@ _G.FarFormat = _G.FarFormat or {}
 local function filter_paragraph(cmd)
     -- 1. Select from the current line to the end of the paragraph to set '< and '> marks.
     vim.cmd("noautocmd keepjumps normal! V}\027") -- \027 = <Esc>
-    -- 2. Filter the visual range through the external command.
-    vim.cmd(("'<,'>!%s"):format(cmd))
+    -- 2. `}` lands on the blank line after the paragraph. Exclude it from the range,
+    --    otherwise the formatter swallows the separating blank line.
+    local first = vim.fn.line("'<")
+    local last = vim.fn.line("'>")
+    if last > first and vim.fn.getline(last):match("^%s*$") then
+        last = last - 1
+    end
+    -- 3. Filter the paragraph lines through the external command.
+    vim.cmd(("%d,%d!%s"):format(first, last, cmd))
 end
 
 local formatters = {
