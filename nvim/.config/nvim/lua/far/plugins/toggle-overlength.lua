@@ -9,5 +9,10 @@ return {
     },
     opts = {
         keymap = "<leader>th",
+        columns = {
+            { column = 80, guibg = "#3a3a00", ctermbg = "yellow" },
+            { column = 100, guibg = "#4a2a00", ctermbg = "brown" },
+            { column = 120, guibg = "#592929", ctermbg = "red" },
+        },
     },
 }
